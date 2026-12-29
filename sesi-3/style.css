@@ -1,0 +1,346 @@
+/* =============================================
+   CUSTOM PROPERTIES (override Bootstrap)
+   ============================================= */
+:root {
+  --bs-primary:       #f97316;   /* orange — warna primary utama */
+  --bs-primary-rgb:   249, 115, 22;
+  --primary:          #f97316;
+  --primary-dark:     #ea6a0a;
+  --primary-light:    #fff4ec;
+  --text-dark:        #1a1a2e;
+  --text-muted:       #6c757d;
+  --bg-hero:          #f8f6ff;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* =============================================
+   BOOTSTRAP COLOR OVERRIDES
+   ============================================= */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.text-primary { color: var(--primary) !important; }
+.bg-primary   { background-color: var(--primary) !important; }
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+  padding: 14px 0;
+  border-bottom: 2px solid #f1f1f1;
+}
+
+.navbar-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+/* dark-mode navbar border & bg */
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background-color: #1a0f1e !important;
+    border-bottom-color: #3a2040;
+  }
+}
+
+.nav-pill {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-pill:hover,
+.nav-pill.active {
+  color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero-section {
+  background: var(--bg-hero);
+  padding: 60px 0 40px;
+  overflow: hidden;
+}
+
+.min-vh-hero { min-height: 480px; }
+
+.hero-greeting {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.hero-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+.hero-title {
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-dark);
+}
+.hero-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+/* Hero image */
+.hero-img-wrap {
+  width: 320px;
+  height: 360px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #e8e3f8;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Social icons */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.social-icon:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   SECTION HEADINGS (shared)
+   ============================================= */
+.section-heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+.section-divider {
+  width: 50px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* =============================================
+   ABOUT — BIO CARDS
+   ============================================= */
+.bio-card {
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  cursor: default;
+}
+.bio-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(249,115,22,0.12);
+  transform: translateY(-2px);
+}
+
+.bio-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bio-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.bio-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* =============================================
+   PROJECTS — FILTER BUTTONS
+   ============================================= */
+.filter-btn {
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 18px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* =============================================
+   PROJECT CARDS
+   ============================================= */
+.project-card {
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12) !important;
+}
+
+.project-img-wrap {
+  height: 180px;
+  background: #e8e8e8;
+}
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.project-card:hover .project-img {
+  transform: scale(1.05);
+}
+
+.badge-category {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* hidden by filter */
+.project-item.hidden {
+  display: none !important;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: var(--text-dark);
+  color: #aaa;
+}
+
+/* =============================================
+   MODALS
+   ============================================= */
+.modal-content {
+  border-radius: 20px !important;
+}
+
+/* Success modal icon */
+.success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #059669;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+/* Tablet: md (≤ 768px) */
+@media (max-width: 768px) {
+  .hero-section { padding: 40px 0 30px; }
+
+  .hero-title  { font-size: 40px; }
+  .hero-name   { font-size: 22px; }
+
+  .hero-img-wrap {
+    width: 240px;
+    height: 270px;
+  }
+
+  .section-heading { font-size: 26px; }
+}
+
+/* Mobile: sm (≤ 576px) */
+@media (max-width: 576px) {
+  .hero-title  { font-size: 32px; }
+  .hero-name   { font-size: 20px; }
+  .hero-desc   { font-size: 14px; }
+
+  .hero-img-wrap {
+    width: 200px;
+    height: 230px;
+  }
+
+  .section-heading { font-size: 22px; }
+
+  .navbar .btn { width: 100%; text-align: center; }
+
+  .project-img-wrap { height: 160px; }
+}

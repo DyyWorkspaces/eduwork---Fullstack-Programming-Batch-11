@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 145" width="340" height="145" role="img" aria-label="Logo Dyy Workspaces: Orbit Stack">
+  <title>Dyy Workspaces — Orbit Stack</title>
+  <defs>
+    <style>
+      .logo-orbit  { color: #F3CA86; }
+      .logo-dyy    { fill: #1a1a2e; }
+      .logo-sub    { fill: #6b4f1a; }
+
+      @media (prefers-color-scheme: dark) {
+        .logo-dyy  { fill: #FFFFFF; }
+        .logo-sub  { fill: #FFFFFF; }
+      }
+    </style>
+  </defs>
+
+  <!-- Orbit icon -->
+  <g transform="translate(48 37) scale(.97)" color="#F3CA86">
+    <g fill="none" stroke="currentColor" stroke-width="2.6">
+      <ellipse cx="36" cy="36" rx="33" ry="14" transform="rotate(-34 36 36)"/>
+      <ellipse cx="36" cy="36" rx="33" ry="14" transform="rotate(34 36 36)"/>
+    </g>
+    <circle cx="36" cy="36" r="7" fill="currentColor"/>
+    <circle cx="59" cy="18" r="4" fill="currentColor"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text class="logo-dyy" x="137" y="79" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="52" letter-spacing="-3">Dyy</text>
+  <text class="logo-sub" x="139" y="101" font-family="Courier New, monospace" font-weight="700" font-size="15" letter-spacing="2">WORKSPACES</text>
+</svg>
