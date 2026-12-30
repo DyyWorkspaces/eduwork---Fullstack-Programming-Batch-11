@@ -1,13 +1,606 @@
+/* =============================================
+   DESIGN TOKENS — Light Mode
+   Palette inspired by vanstudio.vercel.app:
+   deep navy + indigo accent + teal highlight
+   ============================================= */
 :root {
-    --main-color: #3498db;
-    --secondary-color: #000000;
+  --primary:        #6366f1;   /* indigo */
+  --primary-dark:   #4f46e5;
+  --primary-light:  #eef2ff;
+  --accent:         #14b8a6;   /* teal */
+  --accent-light:   #ccfbf1;
+
+  --bg-body:        #ffffff;
+  --bg-section-alt: #f8faff;
+  --bg-hero:        #eef2ff;
+  --bg-card:        #ffffff;
+  --bg-nav:         rgba(255,255,255,0.95);
+
+  --text-heading:   #0f172a;
+  --text-body:      #334155;
+  --text-muted:     #64748b;
+  --text-on-dark:   #0f172a;
+
+  --border:         #e2e8f0;
+  --shadow-card:    0 4px 24px rgba(99,102,241,0.08);
+  --shadow-hover:   0 12px 40px rgba(99,102,241,0.18);
+
+  --radius-card:    16px;
+  --radius-btn:     10px;
+
+  /* Hero-specific */
+  --hero-desc-color:   #475569;
+  --social-icon-bg:    rgba(99,102,241,0.08);
+  --social-icon-border: rgba(99,102,241,0.2);
+  --social-icon-color: #6366f1;
+  --chip-bg:           rgba(99,102,241,0.08);
+  --chip-border:       rgba(99,102,241,0.2);
+  --chip-color:        #4f46e5;
+  --hero-blob-opacity: 0.12;
 }
+
+/* =============================================
+   DESIGN TOKENS — Dark Mode
+   ============================================= */
+[data-theme="dark"] {
+  --primary:        #818cf8;
+  --primary-dark:   #6366f1;
+  --primary-light:  #1e1b4b;
+  --accent:         #2dd4bf;
+  --accent-light:   #134e4a;
+
+  --bg-body:        #0f172a;
+  --bg-section-alt: #1e293b;
+  --bg-hero:        #020617;
+  --bg-card:        #1e293b;
+  --bg-nav:         rgba(15,23,42,0.97);
+
+  --text-heading:   #f1f5f9;
+  --text-body:      #cbd5e1;
+  --text-muted:     #94a3b8;
+  --text-on-dark:   #f1f5f9;
+
+  --border:         #334155;
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.3);
+  --shadow-hover:   0 12px 40px rgba(0,0,0,0.4);
+
+  /* Hero-specific */
+  --hero-desc-color:   #94a3b8;
+  --social-icon-bg:    rgba(255,255,255,0.08);
+  --social-icon-border: rgba(255,255,255,0.15);
+  --social-icon-color: #94a3b8;
+  --chip-bg:           rgba(255,255,255,0.08);
+  --chip-border:       rgba(255,255,255,0.18);
+  --chip-color:        #e2e8f0;
+  --hero-blob-opacity: 0.15;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    background-color: var(--main-color);
-    color: var(--secondary-color);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-body);
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-p {
-    color: var(--secondary-color);
+/* =============================================
+   BOOTSTRAP OVERRIDES
+   ============================================= */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.35);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: none;
+}
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.text-primary  { color: var(--primary) !important; }
+.bg-primary    { background-color: var(--primary) !important; }
+
+/* Form controls dark mode */
+[data-theme="dark"] .form-control {
+  background-color: #0f172a;
+  border-color: var(--border);
+  color: var(--text-body);
+}
+[data-theme="dark"] .form-control:focus {
+  background-color: #0f172a;
+  border-color: var(--primary);
+  color: var(--text-body);
+  box-shadow: 0 0 0 3px rgba(129,140,248,0.2);
+}
+[data-theme="dark"] .btn-close { filter: invert(1); }
+[data-theme="dark"] .btn-outline-secondary {
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Inline SVG logo — color tokens respond to data-theme */
+.navbar-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+.logo-dyy { fill: #0f172a; transition: fill 0.3s; }
+.logo-sub { fill: #4f46e5; transition: fill 0.3s; }
+
+[data-theme="dark"] .logo-dyy { fill: #f1f5f9; }
+[data-theme="dark"] .logo-sub { fill: #a5b4fc; }
+
+.nav-pill {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-pill:hover,
+.nav-pill.active {
+  color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border) !important;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.2s;
+}
+.theme-toggle:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary);
+}
+
+/* show sun in dark, moon in light */
+[data-theme="light"] .icon-moon { display: none; }
+[data-theme="dark"]  .icon-sun  { display: none; }
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero-section {
+  background: var(--bg-hero);
+  padding: 80px 0 60px;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.min-vh-hero { min-height: 500px; }
+
+/* Decorative background blobs */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--hero-blob-opacity);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.hero-blob-1 {
+  width: 500px; height: 500px;
+  background: var(--primary);
+  top: -100px; left: -100px;
+}
+.hero-blob-2 {
+  width: 400px; height: 400px;
+  background: var(--accent);
+  bottom: -100px; right: -50px;
+}
+
+.hero-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid rgba(99,102,241,0.3);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 14px;
+  letter-spacing: 0.5px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.hero-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.3px;
+}
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-on-dark);
+  letter-spacing: -1px;
+  transition: color 0.3s;
+}
+.hero-title-accent {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--hero-desc-color);
+  max-width: 440px;
+  transition: color 0.3s;
+}
+
+/* Hero illustration — blends seamlessly with hero bg */
+.hero-illustration {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+}
+.hero-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 60%, transparent 100%);
+}
+
+/* SVG illustration theming — light mode overrides */
+.hero-svg .svg-screen-bg  { fill: #c7d2fe; }  /* laptop screen */
+.hero-svg .svg-laptop-bg  { fill: #e0e7ff; }  /* laptop body */
+.hero-svg .svg-panel-bg   { fill: #f0f4ff; }  /* floating panels */
+.hero-svg .svg-code-dim   { opacity: 0.5; }
+
+[data-theme="dark"] .hero-svg .svg-screen-bg { fill: #020617; }
+[data-theme="dark"] .hero-svg .svg-laptop-bg { fill: #1e293b; }
+[data-theme="dark"] .hero-svg .svg-panel-bg  { fill: #1e293b; }
+[data-theme="dark"] .hero-svg .svg-code-dim  { opacity: 0.25; }
+
+/* Social icons */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--social-icon-bg);
+  border: 1px solid var(--social-icon-border);
+  color: var(--social-icon-color);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.social-icon:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Floating tech chips */
+.tech-chip {
+  position: absolute;
+  background: var(--chip-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--chip-border);
+  color: var(--chip-color);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  animation: float 3s ease-in-out infinite;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.chip-1 { top: 10%;  left: 5%;  animation-delay: 0s;    }
+.chip-2 { top: 20%;  right: 2%; animation-delay: 0.8s;  }
+.chip-3 { bottom: 25%; left: 2%;  animation-delay: 1.5s; }
+.chip-4 { bottom: 15%; right: 5%; animation-delay: 0.4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* =============================================
+   SHARED SECTION STYLES
+   ============================================= */
+.about-section    { background: var(--bg-body); }
+.projects-section { background: var(--bg-section-alt); }
+
+.section-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.section-heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.section-sub {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.section-divider {
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* =============================================
+   BIO CARDS
+   ============================================= */
+.bio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  cursor: default;
+}
+.bio-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.bio-icon-wrap {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.bio-card:hover .bio-icon-wrap {
+  background: var(--primary);
+  color: #fff;
+}
+
+.bio-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 2px;
+}
+.bio-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* Carousel bio indicators */
+.carousel-indicators-bio {
+  bottom: unset;
+  margin: 12px 0 0;
+}
+.carousel-indicators-bio button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  opacity: 1;
+}
+.carousel-indicators-bio button.active {
+  background: var(--primary);
+  transform: scale(1.3);
+}
+
+/* =============================================
+   FILTER BUTTONS
+   ============================================= */
+.filter-btn {
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+
+/* =============================================
+   PROJECT CARDS
+   ============================================= */
+.project-card {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-card) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover) !important;
+}
+
+.project-img-wrap {
+  height: 200px;
+  background: var(--primary-light);
+  position: relative;
+}
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s, filter 0.4s;
+}
+.project-card:hover .project-img {
+  transform: scale(1.07);
+  filter: brightness(0.6);
+}
+
+/* Hover overlay with button */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+.project-overlay .btn {
+  border-radius: 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.card-text { color: var(--text-muted); }
+
+.badge-category {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.project-item.hidden { display: none !important; }
+
+/* card title dark mode */
+.card-title { color: var(--text-heading); }
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal-content {
+  background: var(--bg-card);
+  border-radius: 20px !important;
+  color: var(--text-body);
+}
+.modal-title { color: var(--text-heading); }
+.tech-box {
+  background: var(--bg-section-alt);
+  border: 1px solid var(--border);
+}
+.tech-box .small { color: var(--text-muted); }
+.tech-box #modalTech { color: var(--text-heading); }
+
+.success-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: #0f172a;  /* always dark navy, both modes */
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-logo {
+  height: 40px;
+  width: auto;
+  display: inline-block;
+}
+/* Logo footer always on dark bg — always use light colors */
+.logo-dyy-footer { fill: #f1f5f9 !important; }
+.logo-sub-footer { fill: #a5b4fc !important; }
+
+.footer-copy { color: #64748b; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 991px) {
+  .hero-title  { font-size: 44px; }
+  .chip-1, .chip-3 { left: -5px; }
+  .chip-2, .chip-4 { right: -5px; }
+}
+
+@media (max-width: 768px) {
+  .hero-section  { padding: 60px 0 40px; }
+  .hero-title    { font-size: 36px; }
+  .hero-name     { font-size: 20px; }
+  .hero-img-wrap { width: 240px; height: 270px; }
+  .section-heading { font-size: 26px; }
+  .chip-1, .chip-2, .chip-3, .chip-4 { display: none; }
+}
+
+@media (max-width: 576px) {
+  .hero-title    { font-size: 30px; }
+  .hero-img-wrap { width: 200px; height: 230px; }
+  .section-heading { font-size: 22px; }
+  .project-img-wrap { height: 160px; }
+  .navbar .btn   { width: 100%; text-align: center; }
 }
