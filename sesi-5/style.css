@@ -1,0 +1,288 @@
+/* =============================================
+   KLONTONGPEDIA — Custom Styles
+   ============================================= */
+
+:root {
+  --kp-primary:     #16a34a;   /* green */
+  --kp-primary-dk:  #15803d;
+  --kp-primary-lt:  #dcfce7;
+  --kp-accent:      #f97316;   /* orange */
+  --kp-accent-lt:   #fff7ed;
+  --kp-bg:          #f8fafc;
+  --kp-card-bg:     #ffffff;
+  --kp-text:        #1e293b;
+  --kp-muted:       #64748b;
+  --kp-border:      #e2e8f0;
+  --kp-radius:      14px;
+  --kp-shadow:      0 2px 12px rgba(0,0,0,0.07);
+  --kp-shadow-hover:0 8px 28px rgba(22,163,74,0.15);
+}
+
+/* ── Base ─────────────────────────────────── */
+body {
+  background: var(--kp-bg);
+  color: var(--kp-text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Navbar ───────────────────────────────── */
+.kp-navbar {
+  background: #fff;
+  border-bottom: 2px solid var(--kp-primary-lt);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+.kp-brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--kp-text) !important;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kp-brand-icon { font-size: 1.5rem; }
+.kp-brand-accent { color: var(--kp-primary); }
+.kp-tagline {
+  font-size: 13px;
+  color: var(--kp-muted);
+}
+
+/* ── Hero ─────────────────────────────────── */
+.kp-hero {
+  background: linear-gradient(135deg, var(--kp-primary) 0%, #059669 60%, #0d9488 100%);
+  color: #fff;
+}
+.kp-hero-title {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.kp-hero-sub {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ── Toolbar ──────────────────────────────── */
+.sticky-toolbar {
+  background: #fff;
+  border-bottom: 1px solid var(--kp-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 56px;   /* below navbar */
+  z-index: 100;
+}
+.kp-search-icon {
+  background: var(--kp-primary-lt);
+  border-color: var(--kp-border);
+  color: var(--kp-primary);
+}
+.kp-search {
+  border-left: none;
+  border-color: var(--kp-border);
+}
+.kp-search:focus {
+  border-color: var(--kp-primary);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+}
+.kp-select {
+  border-color: var(--kp-border);
+  font-size: 14px;
+  color: var(--kp-text);
+}
+.kp-select:focus {
+  border-color: var(--kp-primary);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+}
+.kp-result-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kp-muted);
+  white-space: nowrap;
+}
+
+/* Category pills */
+.kp-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--kp-border);
+  background: #fff;
+  color: var(--kp-muted);
+  transition: all 0.18s;
+}
+.kp-pill:hover {
+  border-color: var(--kp-primary);
+  color: var(--kp-primary);
+}
+.kp-pill.active {
+  background: var(--kp-primary);
+  border-color: var(--kp-primary);
+  color: #fff;
+}
+
+/* ── Product Card ─────────────────────────── */
+.kp-card {
+  background: var(--kp-card-bg);
+  border: 1px solid var(--kp-border);
+  border-radius: var(--kp-radius);
+  overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.kp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--kp-shadow-hover);
+  border-color: var(--kp-primary);
+}
+
+.kp-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.kp-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.kp-card:hover .kp-card-img-wrap img {
+  transform: scale(1.07);
+}
+
+.kp-card-body {
+  padding: 12px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.kp-card-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kp-text);
+  margin-bottom: 4px;
+  line-height: 1.35;
+  /* 2 lines max */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.kp-card-desc {
+  font-size: 12px;
+  color: var(--kp-muted);
+  margin-bottom: 8px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.kp-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--kp-primary-lt);
+  color: var(--kp-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.kp-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--kp-primary);
+  margin-top: auto;
+  padding-top: 6px;
+}
+.kp-btn-cart {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--kp-primary);
+  color: #fff;
+  border: none;
+  transition: background 0.18s, transform 0.15s;
+  white-space: nowrap;
+}
+.kp-btn-cart:hover {
+  background: var(--kp-primary-dk);
+  transform: scale(1.03);
+}
+
+/* ── Empty state ──────────────────────────── */
+.kp-empty-icon { font-size: 3.5rem; }
+
+/* ── Pagination ───────────────────────────── */
+.kp-pagination .page-item .page-link {
+  color: var(--kp-primary);
+  border-color: var(--kp-border);
+  border-radius: 8px !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  transition: all 0.18s;
+}
+.kp-pagination .page-item .page-link:hover {
+  background: var(--kp-primary-lt);
+  border-color: var(--kp-primary);
+  color: var(--kp-primary);
+}
+.kp-pagination .page-item.active .page-link {
+  background: var(--kp-primary);
+  border-color: var(--kp-primary);
+  color: #fff;
+}
+.kp-pagination .page-item.disabled .page-link {
+  color: #cbd5e1;
+  border-color: var(--kp-border);
+}
+
+/* ── Modal ────────────────────────────────── */
+.kp-modal { border-radius: 18px; overflow: hidden; }
+.kp-modal-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--kp-border);
+}
+.kp-modal-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--kp-primary);
+  margin-top: 8px;
+}
+.kp-btn-primary {
+  background: var(--kp-primary);
+  border-color: var(--kp-primary);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.kp-btn-primary:hover {
+  background: var(--kp-primary-dk);
+  border-color: var(--kp-primary-dk);
+  color: #fff;
+}
+
+/* ── Footer ───────────────────────────────── */
+.kp-footer {
+  background: #1e293b;
+  color: #fff;
+}
+.kp-footer .kp-brand-accent { color: #4ade80; }
+
+/* ── Responsive tweaks ───────────────────── */
+@media (max-width: 575px) {
+  .sticky-toolbar { top: 52px; }
+  .kp-card-name   { font-size: 13px; }
+  .kp-price       { font-size: 14px; }
+}

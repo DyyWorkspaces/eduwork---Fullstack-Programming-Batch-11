@@ -325,6 +325,9 @@ body {
   }
 
   .section-heading { font-size: 26px; }
+
+  /* Contact Us dropdown stack */
+  .dropdown-menu { right: auto !important; left: 0 !important; }
 }
 
 /* Mobile: sm (≤ 576px) */
@@ -343,4 +346,35 @@ body {
   .navbar .btn { width: 100%; text-align: center; }
 
   .project-img-wrap { height: 160px; }
+}
+
+/* =============================================
+   DROPDOWN (Contact Us)
+   ============================================= */
+.dropdown-menu {
+  border-radius: 12px !important;
+  border: 1px solid #d8e8de;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.dropdown-item {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.dropdown-item svg {
+  width: 16px;
+  height: 16px;
+}
+.dropdown-divider {
+  margin: 4px 0;
+  border-top: 1px solid #d8e8de;
 }

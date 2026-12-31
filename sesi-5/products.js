@@ -1,0 +1,61 @@
+const products = [
+  // ── Makanan & Minuman ──────────────────────────────────────
+  { id:  1, name: "Beras Premium 5kg",          category: "Makanan & Minuman", price: 68000,  image: "https://placehold.co/300x300/f0fdf4/166534?text=Beras",        description: "Beras putih pulen kualitas premium, cocok untuk keluarga." },
+  { id:  2, name: "Minyak Goreng 2L",            category: "Makanan & Minuman", price: 32000,  image: "https://placehold.co/300x300/fefce8/713f12?text=Minyak",       description: "Minyak goreng kelapa sawit jernih, bebas kolesterol." },
+  { id:  3, name: "Gula Pasir 1kg",              category: "Makanan & Minuman", price: 15500,  image: "https://placehold.co/300x300/fefce8/713f12?text=Gula",         description: "Gula pasir putih halus, cocok untuk masak dan minuman." },
+  { id:  4, name: "Tepung Terigu 1kg",           category: "Makanan & Minuman", price: 12000,  image: "https://placehold.co/300x300/f0fdf4/166534?text=Tepung",       description: "Tepung terigu serbaguna untuk kue, roti, dan gorengan." },
+  { id:  5, name: "Mie Instan (10 pcs)",         category: "Makanan & Minuman", price: 25000,  image: "https://placehold.co/300x300/fefce8/713f12?text=Mie",          description: "Mie instan rasa ayam bawang, cepat saji dan lezat." },
+  { id:  6, name: "Kopi Bubuk 200g",             category: "Makanan & Minuman", price: 22000,  image: "https://placehold.co/300x300/fef3c7/92400e?text=Kopi",         description: "Kopi robusta asli Nusantara, aroma kuat dan khas." },
+  { id:  7, name: "Teh Celup 50 pcs",            category: "Makanan & Minuman", price: 14000,  image: "https://placehold.co/300x300/fef3c7/92400e?text=Teh",          description: "Teh hitam pilihan, cocok diminum pagi dan sore hari." },
+  { id:  8, name: "Susu UHT 1L",                 category: "Makanan & Minuman", price: 19500,  image: "https://placehold.co/300x300/f0fdf4/166534?text=Susu",         description: "Susu segar UHT full cream, kaya protein dan kalsium." },
+  { id:  9, name: "Sarden Kaleng 155g",          category: "Makanan & Minuman", price: 11000,  image: "https://placehold.co/300x300/fef3c7/92400e?text=Sarden",       description: "Sarden tomat lezat, sumber protein dan omega-3." },
+  { id: 10, name: "Kecap Manis 275ml",           category: "Makanan & Minuman", price: 13500,  image: "https://placehold.co/300x300/fef3c7/92400e?text=Kecap",        description: "Kecap manis kental, penyedap masakan sehari-hari." },
+
+  // ── Kebersihan & Perawatan ────────────────────────────────
+  { id: 11, name: "Sabun Mandi Batang (6 pcs)",  category: "Kebersihan",        price: 18000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Sabun",        description: "Sabun mandi dengan pelembap aloe vera, kulit lembut." },
+  { id: 12, name: "Sampo 170ml",                 category: "Kebersihan",        price: 21000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Sampo",        description: "Sampo anti ketombe dengan formula keratin." },
+  { id: 13, name: "Pasta Gigi 120g",             category: "Kebersihan",        price: 12500,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Pasta+Gigi",   description: "Pasta gigi fluoride, melindungi gigi dari karies." },
+  { id: 14, name: "Deterjen Bubuk 1kg",          category: "Kebersihan",        price: 20000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Deterjen",     description: "Deterjen bubuk formula aktif, bersih sempurna di air dingin." },
+  { id: 15, name: "Sabun Cuci Piring 755ml",     category: "Kebersihan",        price: 16500,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Cuci+Piring",  description: "Cairan pencuci piring anti-bakteri, berbusa banyak." },
+  { id: 16, name: "Pewangi Pakaian 900ml",       category: "Kebersihan",        price: 25000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Pewangi",      description: "Pewangi dan pelembut pakaian, harum seharian." },
+  { id: 17, name: "Tisu Toilet 10 roll",         category: "Kebersihan",        price: 28000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Tisu",         description: "Tisu toilet 3 ply, lembut dan kuat." },
+  { id: 18, name: "Pembersih Lantai 1L",         category: "Kebersihan",        price: 17000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Lantai",       description: "Pembersih lantai anti-kuman, harum lavender." },
+  { id: 19, name: "Deodoran Roll-on 50ml",       category: "Kebersihan",        price: 15000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Deodoran",     description: "Deodoran roll-on 48 jam perlindungan, tanpa alkohol." },
+  { id: 20, name: "Sikat Gigi (2 pcs)",          category: "Kebersihan",        price: 10000,  image: "https://placehold.co/300x300/eff6ff/1e40af?text=Sikat+Gigi",   description: "Sikat gigi bulu halus, membersihkan sela-sela gigi." },
+
+  // ── Rumah Tangga ──────────────────────────────────────────
+  { id: 21, name: "Spons Cuci Piring (3 pcs)",   category: "Rumah Tangga",      price: 7500,   image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Spons",        description: "Spons cuci piring double layer, tidak mudah berjamur." },
+  { id: 22, name: "Kantong Plastik 1kg",         category: "Rumah Tangga",      price: 9000,   image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Kantong",      description: "Kantong plastik HD ukuran sedang, kuat dan tebal." },
+  { id: 23, name: "Lilin Malam (10 pcs)",        category: "Rumah Tangga",      price: 8000,   image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Lilin",        description: "Lilin putih tahan lama untuk darurat dan dekorasi." },
+  { id: 24, name: "Korek Api Gas",               category: "Rumah Tangga",      price: 5000,   image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Korek",        description: "Korek api gas tahan angin, isi ulang." },
+  { id: 25, name: "Tali Rafia 100m",             category: "Rumah Tangga",      price: 11000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Tali+Rafia",   description: "Tali rafia plastik kuat, serba guna untuk keperluan rumah." },
+  { id: 26, name: "Bola Lampu LED 10W",          category: "Rumah Tangga",      price: 24000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Lampu+LED",    description: "Lampu LED hemat energi, cahaya putih terang." },
+  { id: 27, name: "Kertas HVS A4 (rim)",         category: "Rumah Tangga",      price: 55000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Kertas+HVS",   description: "Kertas HVS 70gsm 500 lembar, cocok untuk printer." },
+  { id: 28, name: "Baterai AA (4 pcs)",          category: "Rumah Tangga",      price: 16000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Baterai",      description: "Baterai alkaline AA tahan lama untuk remote dan mainan." },
+  { id: 29, name: "Paku Campuran 500g",          category: "Rumah Tangga",      price: 14000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Paku",         description: "Paku berbagai ukuran, cocok untuk keperluan bangunan ringan." },
+  { id: 30, name: "Isolasi Listrik (3 pcs)",     category: "Rumah Tangga",      price: 10000,  image: "https://placehold.co/300x300/fdf4ff/6b21a8?text=Isolasi",      description: "Isolasi listrik PVC tahan panas, berbagai warna." },
+
+  // ── Kesehatan ─────────────────────────────────────────────
+  { id: 31, name: "Masker Medis (50 pcs)",       category: "Kesehatan",         price: 35000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Masker",       description: "Masker medis 3 ply, BFE ≥95%, nyaman dipakai." },
+  { id: 32, name: "Hand Sanitizer 500ml",        category: "Kesehatan",         price: 28000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Sanitizer",    description: "Hand sanitizer gel 70% alkohol, membunuh 99.9% kuman." },
+  { id: 33, name: "Plester Luka (20 pcs)",       category: "Kesehatan",         price: 9500,   image: "https://placehold.co/300x300/fff1f2/9f1239?text=Plester",      description: "Plester luka elastis anti-air, berbagai ukuran." },
+  { id: 34, name: "Obat Paracetamol (10 tab)",   category: "Kesehatan",         price: 6000,   image: "https://placehold.co/300x300/fff1f2/9f1239?text=Paracetamol",  description: "Parasetamol 500mg, pereda demam dan nyeri." },
+  { id: 35, name: "Minyak Kayu Putih 60ml",      category: "Kesehatan",         price: 13000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Minyak+Kayu",  description: "Minyak kayu putih murni, menghangatkan dan melegakan." },
+  { id: 36, name: "Termometer Digital",          category: "Kesehatan",         price: 48000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Termometer",   description: "Termometer digital akurat, hasil dalam 60 detik." },
+  { id: 37, name: "Vitamin C 1000mg (10 tab)",   category: "Kesehatan",         price: 15000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Vit+C",        description: "Vitamin C effervescent, meningkatkan daya tahan tubuh." },
+  { id: 38, name: "Obat Batuk Sirup 100ml",      category: "Kesehatan",         price: 22000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Obat+Batuk",   description: "Sirup obat batuk berdahak dan kering, rasa madu." },
+  { id: 39, name: "Kapas 50g",                   category: "Kesehatan",         price: 8000,   image: "https://placehold.co/300x300/fff1f2/9f1239?text=Kapas",        description: "Kapas steril lembut untuk perawatan luka dan kecantikan." },
+  { id: 40, name: "Alkohol 70% 100ml",           category: "Kesehatan",         price: 11000,  image: "https://placehold.co/300x300/fff1f2/9f1239?text=Alkohol",      description: "Alkohol isopropil 70% untuk antiseptik dan disinfektan." },
+
+  // ── Alat Tulis ────────────────────────────────────────────
+  { id: 41, name: "Pulpen Hitam (10 pcs)",       category: "Alat Tulis",        price: 15000,  image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Pulpen",       description: "Pulpen ballpoint tinta hitam lancar, ujung 0.7mm." },
+  { id: 42, name: "Pensil 2B (10 pcs)",          category: "Alat Tulis",        price: 12000,  image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Pensil",       description: "Pensil 2B untuk menulis dan menggambar, tidak mudah patah." },
+  { id: 43, name: "Buku Tulis 58 lembar",        category: "Alat Tulis",        price: 5000,   image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Buku+Tulis",   description: "Buku tulis bergaris 58 lembar, kertas tebal anti-tembus." },
+  { id: 44, name: "Penghapus Putih (3 pcs)",     category: "Alat Tulis",        price: 6000,   image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Penghapus",    description: "Penghapus putih bersih tanpa bekas noda." },
+  { id: 45, name: "Stabilo Warna (5 pcs)",       category: "Alat Tulis",        price: 18000,  image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Stabilo",      description: "Stabilo highlighter 5 warna, tinta terang tidak luntur." },
+  { id: 46, name: "Lem Kertas UHU 21g",          category: "Alat Tulis",        price: 9000,   image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Lem",          description: "Lem kertas serbaguna kering cepat, tidak berbau." },
+  { id: 47, name: "Gunting Kertas 20cm",         category: "Alat Tulis",        price: 13000,  image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Gunting",      description: "Gunting stainless steel tajam, pegangan ergonomis." },
+  { id: 48, name: "Penggaris 30cm",              category: "Alat Tulis",        price: 7000,   image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Penggaris",    description: "Penggaris plastik transparan anti-patah, skala jelas." },
+  { id: 49, name: "Stapler + Isi",               category: "Alat Tulis",        price: 22000,  image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Stapler",      description: "Stapler mini dengan 1000 isi, cocok untuk kantor dan sekolah." },
+  { id: 50, name: "Map Plastik Transparan",      category: "Alat Tulis",        price: 8500,   image: "https://placehold.co/300x300/f0f9ff/0c4a6e?text=Map",          description: "Map plastik tebal untuk menyimpan dokumen penting." },
+];
