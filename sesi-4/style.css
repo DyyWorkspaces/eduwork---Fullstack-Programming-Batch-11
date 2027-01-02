@@ -578,7 +578,7 @@ body {
 /* Logo footer always on dark bg — always use light colors */
 .logo-dyy-footer { fill: #f1f5f9 !important; }
 .logo-sub-footer { fill: #a5b4fc !important; }
-
+/* Footer copyright text */
 .footer-copy { color: #64748b; }
 
 /* =============================================
